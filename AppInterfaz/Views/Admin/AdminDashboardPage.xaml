@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="AppInterfaz.Views.Admin.AdminDashboardPage"
+             Title="Admin Dashboard">
+
+    <VerticalStackLayout Padding="20" Spacing="15">
+        <Label Text="Panel de Administrador" FontSize="20" FontAttributes="Bold" />
+
+        <Label x:Name="UsersCountLabel" />
+
+        <HorizontalStackLayout Spacing="10">
+            <Button Text="Gestionar Productos" Clicked="OnManageProducts" />
+            <Button Text="Gestionar Personal" Clicked="OnManageStaff" />
+        </HorizontalStackLayout>
+    </VerticalStackLayout>
+
+</ContentPage>

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="AppInterfaz.Views.AccountPage"
+             Title="Mi cuenta">
+
+    <VerticalStackLayout Padding="20" Spacing="15">
+        <Label x:Name="UsernameLabel" FontSize="18" />
+        <Label x:Name="RoleLabel" FontSize="16" />
+        <Button x:Name="AdminPanelButton" Text="Panel de Admin" IsVisible="False" Clicked="OnAdminPanelClicked" />
+    </VerticalStackLayout>
+
+</ContentPage>

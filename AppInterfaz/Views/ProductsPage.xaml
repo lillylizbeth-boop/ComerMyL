@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="AppInterfaz.Views.ProductsPage"
+             Title="Productos">
+
+    <CollectionView x:Name="ProductsCollection" SelectionMode="None">
+        <CollectionView.ItemTemplate>
+            <DataTemplate>
+                <Frame Padding="10" Margin="10" BorderColor="#DDD">
+                    <HorizontalStackLayout Spacing="10">
+                        <VerticalStackLayout HorizontalOptions="FillAndExpand">
+                            <Label Text="{Binding Name}" FontAttributes="Bold" />
+                            <Label Text="{Binding Description}" FontSize="12" />
+                            <Label Text="{Binding Price, StringFormat='Precio: {0:C}'}" FontSize="12" />
+                        </VerticalStackLayout>
+                        <Button Text="Agregar" Clicked="OnAddClicked" CommandParameter="{Binding .}" />
+                    </HorizontalStackLayout>
+                </Frame>
+            </DataTemplate>
+        </CollectionView.ItemTemplate>
+    </CollectionView>
+
+</ContentPage>

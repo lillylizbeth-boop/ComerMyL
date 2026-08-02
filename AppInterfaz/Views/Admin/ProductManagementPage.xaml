@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="AppInterfaz.Views.Admin.ProductManagementPage"
+             Title="Gestionar Productos">
+
+    <VerticalStackLayout Padding="10" Spacing="10">
+        <HorizontalStackLayout Spacing="10">
+            <Entry x:Name="IdEntry" Placeholder="Id" WidthRequest="120" />
+            <Entry x:Name="NameEntry" Placeholder="Nombre" />
+            <Entry x:Name="PriceEntry" Placeholder="Precio" Keyboard="Numeric" WidthRequest="100" />
+            <Button Text="Agregar/Actualizar" Clicked="OnAddOrUpdate" />
+        </HorizontalStackLayout>
+
+        <CollectionView x:Name="ProductsList" SelectionMode="Single" SelectionChanged="OnSelectionChanged">
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <HorizontalStackLayout Padding="8">
+                        <Label Text="{Binding Name}" HorizontalOptions="StartAndExpand" />
+                        <Label Text="{Binding Price, StringFormat='{0:C}'}" />
+                        <Button Text="Eliminar" Clicked="OnDeleteClicked" CommandParameter="{Binding Id}" />
+                    </HorizontalStackLayout>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+    </VerticalStackLayout>
+
+</ContentPage>

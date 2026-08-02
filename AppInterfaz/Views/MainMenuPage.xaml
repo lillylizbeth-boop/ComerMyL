@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="AppInterfaz.Views.MainMenuPage"
+             Title="Menú Principal">
+
+
+
+    <Grid RowDefinitions="Auto,*">
+        <!-- Header -->
+        <Grid Padding="20" BackgroundColor="Transparent">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+
+            <Label x:Name="WelcomeLabel" FontSize="20" VerticalOptions="Center" />
+            <Button Grid.Column="1" Text="Cerrar sesión" Clicked="OnLogoutClicked" BackgroundColor="#E53935" TextColor="White" />
+        </Grid>
+
+        <!-- Main content: left menu (fijo) + right content area -->
+        <Grid Grid.Row="1">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="250" />
+                <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+
+            <!-- Left fixed menu -->
+            <ScrollView Grid.Column="0">
+                <VerticalStackLayout Padding="10" Spacing="10">
+                    <Frame Padding="10" CornerRadius="8" BorderColor="#DDD">
+                        <Label Text="Menú" FontAttributes="Bold" FontSize="18" />
+                    </Frame>
+
+                    <Button x:Name="BtnProducts" Text="Productos" Clicked="OnProductsClicked" HorizontalOptions="Fill" />
+                    <Button x:Name="BtnAccount" Text="Mi cuenta" Clicked="OnAccountClicked" HorizontalOptions="Fill" />
+                    <Button x:Name="BtnCart" Text="Carrito" Clicked="OnCartClicked" HorizontalOptions="Fill" />
+                    <Button x:Name="BtnHistory" Text="Historial de compras" Clicked="OnHistoryClicked" HorizontalOptions="Fill" />
+                </VerticalStackLayout>
+            </ScrollView>
+
+            <!-- Right content area where selected page will appear -->
+            <Grid Grid.Column="1" Padding="10">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="*" />
+                </Grid.RowDefinitions>
+
+                <Button x:Name="BtnBack" Text="Regresar" Clicked="OnBackClicked" IsVisible="False" HorizontalOptions="Start" />
+
+                <Frame Grid.Row="1" x:Name="RightContentFrame" Padding="0" HasShadow="False" BorderColor="#EEE">
+                    <!-- Content injected from code-behind -->
+                </Frame>
+            </Grid>
+        </Grid>
+    </Grid>
+
+</ContentPage>

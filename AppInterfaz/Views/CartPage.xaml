@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="AppInterfaz.Views.CartPage"
+             Title="Carrito">
+
+    <VerticalStackLayout Padding="20" Spacing="15">
+        <CollectionView x:Name="CartCollection" SelectionMode="None">
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <HorizontalStackLayout Padding="10">
+                        <Label Text="{Binding Name}" HorizontalOptions="StartAndExpand" />
+                        <Label Text="{Binding Price, StringFormat='{0:C}'}" HorizontalOptions="End" />
+                    </HorizontalStackLayout>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+
+        <Button Text="Finalizar compra" Clicked="OnFinalizeClicked" BackgroundColor="#2E7D32" TextColor="White" />
+    </VerticalStackLayout>
+
+</ContentPage>
